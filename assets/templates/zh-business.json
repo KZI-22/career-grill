@@ -1,0 +1,22 @@
+{
+  "label": "现代商务",
+  "layout": "timeline",
+  "header": "banner",
+  "heading": "timeline",
+  "entry": "inline",
+  "margin_mm": 17,
+  "vertical_mm": 15,
+  "ink": "102C55",
+  "accent": "1654AC",
+  "body": "1A2D45",
+  "secondary": "405775",
+  "line": "BCD2F4",
+  "latin_font": "Arial",
+  "cjk_font": {
+    "Darwin": "Hiragino Sans GB",
+    "Windows": "Microsoft YaHei",
+    "default": "Noto Sans CJK SC"
+  },
+  "body_pt": 10.5,
+  "line_pt": 16
+}

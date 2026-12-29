@@ -6,8 +6,8 @@ import unicodedata
 from pathlib import Path
 
 from parse_resume import extract
+from resume_templates import ASSETS, TEMPLATES, group_sections, theme_for
 
-ASSETS = Path(__file__).resolve().parents[1] / 'assets'
 SCHEMA = json.loads((ASSETS / 'resume.schema.json').read_text('utf-8'))
 
 
@@ -43,17 +43,23 @@ def load(path):
     return data
 
 
-def expected(data):
+def expected(data, template='zh-classic'):
+    layout = theme_for(template)['layout']
     yield data['name']
     yield data.get('target', '')
-    yield '   |   '.join(data.get('contact', []))
+    sep = '\n' if layout in ('panel', 'ledger') else '   |   '
+    yield sep.join(data.get('contact', []))
     yield data.get('summary', '')
-    for section in data['sections']:
+    side, main = group_sections(data['sections'], layout)
+    for section in side + main:
         yield section['heading']
         for entry in section['entries']:
+            if layout == 'timeline':
+                yield entry.get('date', '')
             yield entry['title']
             yield entry.get('role', '')
-            yield entry.get('date', '')
+            if layout != 'timeline':
+                yield entry.get('date', '')
             yield entry.get('detail', '')
             yield from entry.get('bullets', [])
 
@@ -62,7 +68,7 @@ def normalize(text):
     return re.sub(r'[\s•\uf0b7\u00ad]', '', unicodedata.normalize('NFKC', text))
 
 
-def verify(data, file, limit=None):
+def verify(data, file, limit=None, template='zh-classic'):
     if file.suffix.lower() not in ('.pdf', '.docx'):
         raise ValueError('仅校验 DOCX 或 PDF 成品')
     pages, warnings = extract(file)
@@ -75,7 +81,7 @@ def verify(data, file, limit=None):
         label += f' {len(pages)} 页'
     actual = normalize(''.join(pages))
     offset = 0
-    for i, line in enumerate(expected(data), 1):
+    for i, line in enumerate(expected(data, template), 1):
         part = normalize(line)
         if not actual.startswith(part, offset):
             raise ValueError(f'{label} 第 {i} 个内容字段附近文字或顺序不符，核对原始数据和渲染结果')
@@ -89,12 +95,13 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('data', type=Path)
     cli.add_argument('files', type=Path, nargs='*')
+    cli.add_argument('--template', choices=TEMPLATES, default='zh-classic')
     cli.add_argument('--max-pages', type=int)
     args = cli.parse_args()
     try:
         data = load(args.data)
         print('数据结构有效。')
         for path in args.files:
-            verify(data, path, args.max_pages)
+            verify(data, path, args.max_pages, args.template)
     except Exception as error:
         cli.error(str(error))

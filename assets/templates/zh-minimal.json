@@ -1,0 +1,22 @@
+{
+  "label": "极简黑白",
+  "layout": "single",
+  "header": "center",
+  "heading": "compact",
+  "entry": "inline",
+  "margin_mm": 18,
+  "vertical_mm": 15,
+  "ink": "141414",
+  "accent": "171717",
+  "body": "222222",
+  "secondary": "414141",
+  "line": "333333",
+  "latin_font": "Arial",
+  "cjk_font": {
+    "Darwin": "Hiragino Sans GB",
+    "Windows": "Microsoft YaHei",
+    "default": "Noto Sans CJK SC"
+  },
+  "body_pt": 10.5,
+  "line_pt": 16
+}

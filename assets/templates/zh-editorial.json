@@ -1,0 +1,22 @@
+{
+  "label": "编辑双栏",
+  "layout": "spread",
+  "header": "center",
+  "heading": "spread",
+  "entry": "stack",
+  "margin_mm": 14,
+  "vertical_mm": 14,
+  "ink": "1B2F34",
+  "accent": "A03318",
+  "body": "1F3033",
+  "secondary": "485960",
+  "line": "DBB8A6",
+  "latin_font": "Arial",
+  "cjk_font": {
+    "Darwin": "Hiragino Sans GB",
+    "Windows": "Microsoft YaHei",
+    "default": "Noto Sans CJK SC"
+  },
+  "body_pt": 11,
+  "line_pt": 18.5
+}

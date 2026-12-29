@@ -1,0 +1,22 @@
+{
+  "label": "英文国际",
+  "layout": "single",
+  "header": "stack",
+  "heading": "overline",
+  "entry": "inline",
+  "margin_mm": 19,
+  "vertical_mm": 17,
+  "ink": "162D3D",
+  "accent": "244F65",
+  "body": "202F38",
+  "secondary": "415762",
+  "line": "7794A3",
+  "latin_font": "Georgia",
+  "cjk_font": {
+    "Darwin": "Hiragino Sans GB",
+    "Windows": "Microsoft YaHei",
+    "default": "Noto Sans CJK SC"
+  },
+  "body_pt": 11,
+  "line_pt": 15
+}

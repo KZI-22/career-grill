@@ -1,6 +1,6 @@
 ---
 name: career-grill
-description: 帮求职者从“我想找工作”“不知道能干什么”走到可验证的职业选择，也可直接处理转行规划、实习与岗位搜索、招聘要求分析、从零制作简历、优化旧稿、按岗位定制 Word 和 PDF 简历、模拟面试和投递复盘。
+description: 帮求职者从“我想找工作”“不知道能干什么”走到可验证的职业选择，也可直接处理转行规划、实习与岗位搜索、招聘要求分析、从零制作简历、优化旧稿、按岗位定制简历、切换或对比多套简历模板并导出 Word 和 PDF、模拟面试和投递复盘。
 ---
 
 # Career Grill
@@ -17,7 +17,7 @@ description: 帮求职者从“我想找工作”“不知道能干什么”走�
 | “没经历，能做什么”、想从做过的事发现方向 | [潜能探索](references/discovery.md) |
 | “这个方向好进吗”、比较门槛、薪资或核实某份招聘要求 | [市场调研](references/market-research.md) |
 | 选哪条路、怎么转行、怎么安排接下来的时间 | [职业规划](references/career-planning.md) |
-| 从零做简历、诊断或修改旧稿、针对职位定制、导出 Word 或 PDF | [简历制作与优化](references/resume.md) |
+| 从零做简历、诊断或修改旧稿、针对职位定制、看模板、换排版或导出 Word/PDF | [简历制作与优化](references/resume.md) |
 | 找具体职位、筛选给定列表、找投递入口 | [岗位搜索](references/job-search.md) |
 | 请你当面试官、练习回答或准备面试题 | [模拟面试](references/mock-interview.md) |
 | 投了没回音、面试后找原因、比较前后效果 | [求职复盘](references/review.md) |

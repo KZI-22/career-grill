@@ -1,0 +1,22 @@
+{
+  "label": "高级管理",
+  "layout": "ledger",
+  "header": "split",
+  "heading": "plain",
+  "entry": "stack",
+  "margin_mm": 16,
+  "vertical_mm": 15,
+  "ink": "182A3E",
+  "accent": "835E2B",
+  "body": "263343",
+  "secondary": "465569",
+  "line": "BE975C",
+  "latin_font": "Georgia",
+  "cjk_font": {
+    "Darwin": "Hiragino Sans GB",
+    "Windows": "Microsoft YaHei",
+    "default": "Noto Sans CJK SC"
+  },
+  "body_pt": 10.5,
+  "line_pt": 16
+}

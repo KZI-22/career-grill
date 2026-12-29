@@ -1,0 +1,35 @@
+{
+  "name": "Zhixia Lin",
+  "target": "Data Product Manager",
+  "contact": ["Shanghai", "zhixia.lin@example.com", "portfolio.example.com/lin"],
+  "summary": "I build tools that help store managers decide what to restock. After shadowing managers on the shop floor, I brought reporting, stock alerts and transfer recommendations into one workspace.",
+  "sections": [
+    {"heading": "Experience", "entries": [
+      {"title": "Clearbay Retail Technology", "role": "Data Product Manager", "date": "Jul 2023 – Present", "bullets": [
+        "Observed how managers at 12 stores prepared for morning meetings and condensed four reports into a single dashboard.",
+        "Defined inventory alerts with the supply team. Daily stockout time fell from 5.2 to 3.8 hours across 36 pilot stores over eight weeks.",
+        "Replaced six manually compiled files with a weekly report that regional managers could filter by product category."
+      ]},
+      {"title": "Harvest Retail Research", "role": "Data Analyst", "date": "Jul 2021 – Jun 2023", "bullets": [
+        "Used SQL to trace repeat purchases and identified a spike in visits before coupons expired.",
+        "Tested two reminder schedules with the operations team. Redemption rates informed the following month’s outreach plan."
+      ]}
+    ]},
+    {"heading": "Selected Projects", "entries": [
+      {"title": "Store Replenishment Assistant", "role": "Product Lead", "date": "Mar – Sep 2024", "bullets": [
+        "Displayed seven-day sales, incoming stock and projected sellout dates beside recommendations so store managers could check the reasoning.",
+        "Reviewed five categories of rejected suggestions weekly and added rules for temporary closures and holiday inventory."
+      ]},
+      {"title": "Retail Metrics Glossary", "role": "Product Designer", "date": "Oct – Dec 2023", "bullets": [
+        "Published searchable definitions, data sources and refresh schedules for 42 metrics."
+      ]}
+    ]},
+    {"heading": "Education", "entries": [
+      {"title": "Nanting University", "role": "BS, Information Management and Systems", "date": "2017 – 2021", "detail": "Thesis: Segmenting store customers using transaction records."}
+    ]},
+    {"heading": "Skills", "entries": [
+      {"title": "Analytics", "role": "SQL, Python, Tableau, experiments and metrics design"},
+      {"title": "Product", "role": "Figma, user interviews, usability testing and prototyping"}
+    ]}
+  ]
+}

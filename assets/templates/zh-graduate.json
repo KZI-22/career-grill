@@ -1,0 +1,22 @@
+{
+  "label": "应届生",
+  "layout": "campus",
+  "header": "stack",
+  "heading": "marker",
+  "entry": "inline",
+  "margin_mm": 18,
+  "vertical_mm": 16,
+  "ink": "133E3B",
+  "accent": "01775F",
+  "body": "273D3B",
+  "secondary": "385F59",
+  "line": "DCF5EA",
+  "latin_font": "Arial",
+  "cjk_font": {
+    "Darwin": "Hiragino Sans GB",
+    "Windows": "Microsoft YaHei",
+    "default": "Noto Sans CJK SC"
+  },
+  "body_pt": 11,
+  "line_pt": 18
+}

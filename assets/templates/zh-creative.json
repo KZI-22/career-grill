@@ -1,0 +1,22 @@
+{
+  "label": "创意双栏",
+  "layout": "panel",
+  "header": "panel",
+  "heading": "underline",
+  "entry": "stack",
+  "margin_mm": 12,
+  "vertical_mm": 13,
+  "ink": "302246",
+  "accent": "6541A0",
+  "body": "2B2338",
+  "secondary": "594A69",
+  "line": "BDAAD9",
+  "latin_font": "Arial",
+  "cjk_font": {
+    "Darwin": "Hiragino Sans GB",
+    "Windows": "Microsoft YaHei",
+    "default": "Noto Sans CJK SC"
+  },
+  "body_pt": 11,
+  "line_pt": 20
+}

@@ -2,9 +2,29 @@
 
 脚本在本地运行，不调用模型、不联网。使用宿主自带或已有的 Python 3 环境，优先检查 `import docx, pypdf` 及 `soffice` 或 `libreoffice`。若有依赖定位工具，先用它找 Python 和转换器。缺依赖且允许安装时在临时虚拟环境使用 `python -m pip install -r scripts/requirements.txt`，不直接改系统。生成 Word 仅需 python-docx；PDF 另需 pypdf、LibreOffice 和中文字体。缺转换器时可单独生成 Word 并说明。不能生成文件时先给可复制正文，不能谎称已导出。
 
+## 选版式，不改事实
+
+用户点名的模板优先。只想看版式时展示 `assets/previews/<模板 ID>.png` 的虚构样张；要求用本人内容对比时，用同一份已核实的 JSON 按指定数量分次导出，文件名加模板 ID。不擅自翻译、改写或删减。未指定时根据以下线索直接选一套，不把选择题抛给用户。
+
+| 场景 | `--template` | 阅读方式 |
+| --- | --- | --- |
+| 未说明，或要求严格沿用原顺序 | `zh-classic` | 经典专业，姓名与目标左右排，单栏 |
+| 中文网申、技术岗、黑白打印、空间紧张 | `zh-minimal` | 极简黑白，居中页首、紧凑单栏 |
+| 英文正文、英文网申 | `en-professional` | 英文国际，衬线字体、单栏；不自动翻译 |
+| 产品、运营、商务，希望一眼看清任职时间 | `zh-business` | 现代商务，左侧日期时间轴，右侧经历 |
+| 校招、实习，教育与技能值得优先展示 | `zh-graduate` | 应届生，短教育和技能栏并排置顶，其余通栏 |
+| 论文、科研课题、学术履历 | `zh-academic` | 学术科研，栏目标题独立在左，右侧研究细节 |
+| 管理岗，有具体团队或经营成果 | `zh-executive` | 高级管理，左侧单位、角色与时间，右侧成果 |
+| 设计、创意岗位，直接给人阅读 | `zh-creative` | 创意双栏，深色侧栏放个人信息和短栏目，右栏主经历 |
+| 两组长度接近的项目、作品或经历 | `zh-editorial` | 编辑双栏，相邻章节左右并排，超长或落单章节通栏 |
+
+网申解析或固定顺序要求优先于职业风格，选前三种单栏且不加照片。双栏、时间轴和对照布局用 Word 表格实现；若多页回读出现顺序问题，优先检查跨页单元格。用户没限定版式时可改用单栏并说明；指定了版式则明确报告，不静默替换或绕过校验。
+
+侧栏和置顶栏最多挑选两个无要点的短栏目，如「教育背景」「专业技能」「语言能力」「证书」。保留用户的栏目名，不为凑版式删内容。只有用户明确要求并提供本地照片才传 `--photo /临时目录/portrait.jpg`（PNG/JPEG，原图会嵌入 Word，留意照片元数据）。不预留空照片框。
+
 ## 整理内容
 
-相对于 Skill 根目录定位 [数据结构](../../assets/resume.schema.json) 和 [中文单栏模板](../../assets/templates/zh-classic.json)。在任务私有临时目录写 UTF-8 JSON，不写入 Skill，不把用户信息放进命令行参数。只放要印在简历上的内容，省略空字段。下例仅示意结构，禁止沿用其中的虚构事实。
+相对于 Skill 根目录定位 [数据结构](../../assets/resume.schema.json) 和 [模板目录](../../assets/templates/)。在任务私有临时目录写 UTF-8 JSON，不写入 Skill，不把用户信息放进命令行参数。只放要印在简历上的内容，省略空字段。下例仅示意结构，禁止沿用其中的虚构事实。
 
 ```json
 {
@@ -27,11 +47,11 @@
 
 ## 执行与验收
 
-命令示意，执行时用实际解释器、脚本和文件的绝对路径。用新的输出前缀，不含扩展名。默认同时生成两种格式，并自动回读校验；只要一种用 `--format docx` 或 `--format pdf`。有一页限制且输出 PDF 时加 `--max-pages 1`。第二条命令仅用于重新检查已有成品。
+命令示意，执行时用实际解释器、脚本和文件的绝对路径。用新的输出前缀，不含扩展名。默认同时生成两种格式，并自动回读校验；只要一种用 `--format docx` 或 `--format pdf`。有一页限制且输出 PDF 时加 `--max-pages 1`。重新检查已有成品时，校验命令传同一个 `--template`，两者缺省均为 `zh-classic`。
 
 ```sh
-python3 -B scripts/render_resume.py data.json result/运营实习生
-python3 -B scripts/validate_resume.py data.json result/运营实习生.docx result/运营实习生.pdf
+python3 -B scripts/render_resume.py data.json result/运营实习生 --template zh-graduate
+python3 -B scripts/validate_resume.py data.json result/运营实习生.docx result/运营实习生.pdf --template zh-graduate
 ```
 
 1. 文字校验忽略空白、项目符号和兼容字符差异。提示文字不符时核对日期、符号与中文字体，可用 `--font` 指定已安装的中文字体后重试，不关闭校验。输出文件存在时换名，不能覆盖旧稿。

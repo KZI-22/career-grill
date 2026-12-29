@@ -1,0 +1,22 @@
+{
+  "label": "学术科研",
+  "layout": "margin",
+  "header": "center",
+  "heading": "margin",
+  "entry": "inline",
+  "margin_mm": 16,
+  "vertical_mm": 17,
+  "ink": "311E21",
+  "accent": "752B3D",
+  "body": "241E21",
+  "secondary": "573B41",
+  "line": "B8878E",
+  "latin_font": "Times New Roman",
+  "cjk_font": {
+    "Darwin": "Songti SC",
+    "Windows": "SimSun",
+    "default": "Noto Serif CJK SC"
+  },
+  "body_pt": 11,
+  "line_pt": 18
+}
