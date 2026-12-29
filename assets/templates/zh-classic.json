@@ -1,0 +1,13 @@
+{
+  "margin_mm": 19,
+  "vertical_mm": 16,
+  "ink": "142B40",
+  "accent": "00645E",
+  "body": "263749",
+  "secondary": "405B68",
+  "line": "AFCCC8",
+  "latin_font": "Arial",
+  "cjk_font": {"Darwin": "Hiragino Sans GB", "Windows": "Microsoft YaHei", "default": "Noto Sans CJK SC"},
+  "body_pt": 10.5,
+  "line_pt": 17
+}
